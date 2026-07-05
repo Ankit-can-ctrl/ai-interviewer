@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: ai-recruitment-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: llama-3.3-70b-versatile
+      - key: USE_MOCK_AI
+        value: "false"
+      - key: FRONTEND_URL
+        sync: false
